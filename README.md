@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
+  <a href="https://github.com/palladius/tort3llino">
+    <img src="./tortellino/assets/tort3llino-logo-192.png" width="96" height="96" alt="Tort3llino logo" />
   </a>
 </p>
 
-<h1 align="center">T3 Code</h1>
+<h1 align="center">Tort3llino</h1>
 
-<p align="center">The open-source control plane for coding agents.</p>
+<p align="center">An unofficial fork based on the <a href="https://github.com/pingdotgg/t3code">T3 Code</a> source code (not affiliated with or endorsed by T3 Tools, Inc.). See <a href="./tortellino/README.md"><code>tortellino/README.md</code></a> for fork workflow.</p>
 
 <p align="center">
   <a href="https://t3.codes/download"><strong>Download</strong></a> ·
