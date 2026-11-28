@@ -2733,3 +2733,5 @@ code {
 .messages-timeline-scroll:focus-visible {
   outline: none;
 }
+
+@import "../../../tortellino/theme.css";

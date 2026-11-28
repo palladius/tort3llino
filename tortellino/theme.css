@@ -1,0 +1,28 @@
+/* Tort3llino custom theme override (isolated in tortellino/ to minimize upstream merge conflicts).
+ * Primary accent: Google Logo Shiny Yellow (#FBBC05) with high-contrast dark ink (#1a1400).
+ */
+
+:root,
+.dark,
+[data-app-theme] {
+  --tort3llino-yellow: #fbbc05;
+  --tort3llino-yellow-bright: #ffd026;
+  --tort3llino-ink: #1a1400;
+
+  --primary: var(--tort3llino-yellow);
+  --primary-foreground: var(--tort3llino-ink);
+  --ring: var(--tort3llino-yellow);
+  --message-action: var(--tort3llino-yellow);
+  --message-action-foreground: var(--tort3llino-ink);
+  --message-action-hover: var(--tort3llino-yellow-bright);
+  --update: var(--tort3llino-yellow);
+  --update-foreground: var(--tort3llino-yellow);
+  --app-theme-message-action: var(--tort3llino-yellow);
+  --app-theme-message-action-foreground: var(--tort3llino-ink);
+  --app-theme-focus: var(--tort3llino-yellow);
+}
+
+/* Unmistakable shiny yellow top accent strip so Tort3llino stands out immediately from T3 Code */
+body {
+  box-shadow: inset 0 3px 0 var(--tort3llino-yellow);
+}
