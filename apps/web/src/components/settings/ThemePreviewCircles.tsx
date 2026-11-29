@@ -41,25 +41,29 @@ const STANDARD_THEME_PREVIEW_COLORS: Record<
   Readonly<Record<ThemePreviewRole, string>>
 > = {
   light: {
-    sidebar: "#fafafa",
+    sidebar: "#fffbeb",
     surface: "#ffffff",
-    accentSurface: "#f4f4f5",
-    messageSurface: "#e4e4e7",
+    accentSurface: "#fef3c7",
+    messageSurface: "#fde68a",
     ...SHARED_STANDARD_THEME_PREVIEW_COLORS.light,
+    accent: "#fbbc05",
+    messageAction: "#fbbc05",
   },
   dark: {
-    sidebar: "#0f0f10",
-    surface: "#121212",
-    accentSurface: "#27272a",
-    messageSurface: "#27272a",
+    sidebar: "#141109",
+    surface: "#1c180e",
+    accentSurface: "#362d16",
+    messageSurface: "#2c2411",
     ...SHARED_STANDARD_THEME_PREVIEW_COLORS.dark,
+    accent: "#fbbc05",
+    messageAction: "#fbbc05",
   },
 };
 
 export const STANDARD_THEME_CARDS: ReadonlyArray<ThemeCardDefinition> = [
   {
     id: "default",
-    label: "T3 Code",
+    label: "Tort3llino",
     previews: (["light", "dark"] as const).map((mode) => ({
       mode,
       colors: STANDARD_THEME_PREVIEW_COLORS[mode],

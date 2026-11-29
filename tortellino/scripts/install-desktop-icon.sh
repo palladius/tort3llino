@@ -22,6 +22,7 @@ set -euo pipefail
 exec >> /tmp/tort3llino-launch.log 2>&1
 echo "=== Tort3llino launch \$(date -Iseconds) ==="
 export PATH="\$HOME/.local/share/vite-plus/bin:\$HOME/.cargo/bin:\$HOME/.local/bin:\$PATH"
+export CHROME_DESKTOP="tort3llino.desktop"
 [[ -f "\$HOME/.config/vite-plus/env" ]] && source "\$HOME/.config/vite-plus/env"
 REPO_ROOT="$REPO_ROOT"
 

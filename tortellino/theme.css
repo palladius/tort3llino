@@ -25,6 +25,28 @@ html.dark[data-app-theme],
   --app-theme-focus: var(--tort3llino-yellow) !important;
 }
 
+/* Warm golden-charcoal Tort3llino palette when the default "Tort3llino" theme is selected */
+html.dark:not([data-app-theme]) {
+  --background: #17140b;
+  --card: #1d190e;
+  --popover: #221d10;
+  --sidebar: #120f08;
+  --sidebar-border: #332a14;
+  --border: #332a14;
+  --accent: rgba(251, 188, 5, 0.14);
+  --accent-foreground: #fff5cc;
+}
+
+html:not(.dark):not([data-app-theme]) {
+  --background: #fffdf5;
+  --card: #ffffff;
+  --sidebar: #fef9e7;
+  --sidebar-border: #f3e2a9;
+  --border: #f3e2a9;
+  --accent: rgba(251, 188, 5, 0.18);
+  --accent-foreground: #1a1400;
+}
+
 /* Unmistakable shiny yellow top accent strip so Tort3llino stands out immediately from T3 Code */
 body::before {
   content: "";
