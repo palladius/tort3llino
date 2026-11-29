@@ -92,3 +92,27 @@ dist-linux: apply-branding
     set -euo pipefail
     [[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
     vp run dist:desktop:linux
+
+# Remove build artifacts (dist/, dist-electron/, target/), node_modules/, and pnpm caches
+clean:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "==> Cleaning Tort3llino build artifacts, node_modules, and Rust target..."
+    rm -rf \
+        node_modules \
+        apps/*/node_modules \
+        packages/*/node_modules \
+        infra/*/node_modules \
+        scripts/node_modules \
+        apps/*/dist \
+        apps/*/dist-electron \
+        apps/*/out \
+        apps/*/release \
+        packages/*/dist \
+        native/resource-monitor/target \
+        .turbo
+    if [[ -d "$HOME/.local/share/pnpm/store" || -d "$HOME/.cache/pnpm" ]]; then
+        echo "==> Pruning global pnpm store and cache..."
+        rm -rf "$HOME/.local/share/pnpm/store" "$HOME/.cache/pnpm"
+    fi
+    echo "✅ Tort3llino cleaned! Re-run 'just install' when ready to build again."
