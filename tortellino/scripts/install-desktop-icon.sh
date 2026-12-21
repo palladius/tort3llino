@@ -30,9 +30,13 @@ export PATH="\$REPO_ROOT/node_modules/.bin:\$HOME/.local/share/vite-plus/bin:\$H
 export CHROME_DESKTOP="tort3llino.desktop"
 [[ -f "\$HOME/.config/vite-plus/env" ]] && source "\$HOME/.config/vite-plus/env"
 
-appimage="\$(ls -1t "\$REPO_ROOT"/release/*.AppImage 2>/dev/null | head -n 1 || true)"
+appimage="\$(ls -1t "\$HOME/.local/tort3llino/Tort3llino.AppImage" "\$REPO_ROOT"/release/*.AppImage 2>/dev/null | head -n 1 || true)"
 if [[ -n "\$appimage" && -x "\$appimage" ]]; then
     exec "\$appimage" "\$@"
+fi
+
+if [[ -f "\$HOME/.local/tort3llino/runtime/dist/bin.mjs" ]]; then
+    exec node "\$HOME/.local/tort3llino/runtime/dist/bin.mjs" "\$@"
 fi
 
 cd "\$REPO_ROOT"

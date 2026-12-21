@@ -90,8 +90,8 @@ install:
         exit 1
     fi
 
-# Deterministic build: 1) build Tort3llino, 2) symlink launcher into Desktop (Linux/macOS) if missing
-build:
+# Deterministic build: 1) build Tort3llino, 2) install slim runtime to ~/.local/tort3llino, 3) symlink onto Desktop (Linux/macOS), 4) clean intermediates (pass keep_build=true to keep node_modules)
+build keep_build="false":
     #!/usr/bin/env bash
     set -euo pipefail
     [[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
@@ -107,8 +107,35 @@ build:
     else
         vp run build:desktop
     fi
+    echo "==> Deploying slim standalone runtime to ~/.local/tort3llino/runtime..."
+    INSTALL_DIR="$HOME/.local/tort3llino"
+    STAGE_DIR="$INSTALL_DIR/.runtime-staging"
+    rm -rf "$STAGE_DIR"
+    mkdir -p "$INSTALL_DIR"
+    pnpm --filter=t3 deploy --prod "$STAGE_DIR"
+    find "$STAGE_DIR/dist" -name "*.map" -delete 2>/dev/null || true
+    case "$(uname -s)" in
+        Linux)
+            find "$STAGE_DIR/node_modules" -type d \( -name "win32" -o -name "darwin" \) -path "*/onnxruntime-node/bin/*" -exec rm -rf {} + 2>/dev/null || true
+            ;;
+        Darwin)
+            find "$STAGE_DIR/node_modules" -type d \( -name "win32" -o -name "linux" \) -path "*/onnxruntime-node/bin/*" -exec rm -rf {} + 2>/dev/null || true
+            ;;
+    esac
+    rm -rf "$INSTALL_DIR/runtime"
+    mv "$STAGE_DIR" "$INSTALL_DIR/runtime"
+    appimage="$(ls -1t release/*.AppImage 2>/dev/null | head -n 1 || true)"
+    if [[ -n "$appimage" && -f "$appimage" ]]; then
+        cp -f "$appimage" "$INSTALL_DIR/Tort3llino.AppImage"
+        chmod +x "$INSTALL_DIR/Tort3llino.AppImage"
+    fi
+    echo "==> Installed standalone size: $(du -sh "$INSTALL_DIR" | cut -f1)"
     bash tortellino/scripts/install-desktop-icon.sh
-    echo "✅ Tort3llino built and linked to Desktop."
+    if [[ "{{keep_build}}" != "true" ]]; then
+        echo "==> Cleaning intermediate build artifacts (pass 'just build keep_build=true' to keep them)..."
+        just clean
+    fi
+    echo "✅ Tort3llino built, installed in $INSTALL_DIR ($(du -sh "$INSTALL_DIR" | cut -f1)), and linked to Desktop."
 
 # Apply Tort3llino branding and build desktop + server bundles
 build-desktop: apply-branding
