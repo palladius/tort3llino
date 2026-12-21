@@ -17,6 +17,7 @@
 - `just pr <name>` — create `pr/<name>` off clean `main` for an upstream PR.
 - `just diff-upstream` — inspect files modified outside `tortellino/` and `justfile`.
 - `just apply-branding` — regenerate PNG/ICO icons from `tortellino/assets/tort3llino-icon-single.jpg`.
+- `just build` — deterministic build: installs deps if needed, applies branding, builds Tort3llino, and symlinks the launcher onto `~/Desktop` (Linux & macOS) if not already present.
 - `just build-desktop` — apply branding and build the desktop + server bundles.
 - `just dev-desktop` — launch Tort3llino desktop in dev mode.
 - `just dist-linux` — build the Linux AppImage.

@@ -59,9 +59,20 @@ diff-upstream:
 
 # Regenerate and copy Tort3llino icons from tortellino/assets/ into web/dev/prod icon targets
 apply-branding:
-    python3 tortellino/scripts/apply_branding.py
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if python3 -c "import PIL" 2>/dev/null; then
+        python3 tortellino/scripts/apply_branding.py
+    elif command -v uv >/dev/null 2>&1; then
+        uv run --with pillow python3 tortellino/scripts/apply_branding.py
+    elif [[ -f "tortellino/assets/tort3llino-icon-1024.png" ]]; then
+        echo "⚠️  Pillow (PIL) not available and 'uv' not found; reusing existing tortellino/assets/ icons."
+    else
+        echo "Error: Pillow (PIL) is required to run tortellino/scripts/apply_branding.py." >&2
+        exit 1
+    fi
 
-# Install "Tortellino T3" desktop icon and ~/.local/bin/tort3llino launcher
+# Install "Tortellino T3" launcher, app entry, and Desktop symlink (Linux & macOS)
 install-desktop-icon: apply-branding
     bash tortellino/scripts/install-desktop-icon.sh
 
@@ -70,13 +81,41 @@ install:
     #!/usr/bin/env bash
     set -euo pipefail
     [[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
-    vp i
+    if command -v vp >/dev/null 2>&1; then
+        vp i
+    elif command -v pnpm >/dev/null 2>&1; then
+        pnpm install
+    else
+        echo "Error: neither 'vp' nor 'pnpm' is installed." >&2
+        exit 1
+    fi
+
+# Deterministic build: 1) build Tort3llino, 2) symlink launcher into Desktop (Linux/macOS) if missing
+build:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
+    if [[ ! -d node_modules ]]; then
+        echo "==> node_modules missing, running 'just install'..."
+        just install
+    fi
+    export PATH="$PWD/node_modules/.bin:$PATH"
+    just apply-branding
+    if [[ "$(uname -s)" == "Linux" ]] && ! pkg-config --exists libsecret-1 2>/dev/null; then
+        echo "⚠️  libsecret-1-dev not found; building web + server bundle (skipping Electron Linux secret helper)..."
+        vp run --filter @t3tools/web --filter t3 build
+    else
+        vp run build:desktop
+    fi
+    bash tortellino/scripts/install-desktop-icon.sh
+    echo "✅ Tort3llino built and linked to Desktop."
 
 # Apply Tort3llino branding and build desktop + server bundles
 build-desktop: apply-branding
     #!/usr/bin/env bash
     set -euo pipefail
     [[ -f "$HOME/.config/vite-plus/env" ]] && source "$HOME/.config/vite-plus/env"
+    export PATH="$PWD/node_modules/.bin:$PATH"
     vp run build:desktop
 
 # Launch Tort3llino desktop app in dev mode
